@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shashank Singh — Geophysical Fluid Dynamics</title>
+<meta name="description" content="Shashank Singh, PhD student in Oceanography at the Hebrew University of Jerusalem, working on geophysical fluid dynamics, internal waves and convection.">
+<meta name="author" content="Shashank Singh">
+<meta property="og:title" content="Shashank Singh — Geophysical Fluid Dynamics">
+<meta property="og:description" content="PhD student, POMS Lab, Department of Oceanography, Hebrew University of Jerusalem.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b2a3c'/><path d='M8 38c8-8 16-8 24 0s16 8 24 0' stroke='%237fd1cf' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+<style>
+  :root{
+    --bg:#f8f7f3;
+    --paper:#ffffff;
+    --ink:#0f1d2a;
+    --muted:#5a6774;
+    --line:#e3e1da;
+    --deep:#0b2a3c;
+    --accent:#0e6f78;
+    --accent-soft:#e3f1f0;
+    --serif:"Source Serif 4", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --max:1040px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(248,247,243,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .links{display:flex;gap:26px}
+  .links a{color:var(--muted);font-size:.92rem;font-weight:500}
+  .links a:hover,.links a.active{color:var(--ink);text-decoration:none}
+  .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  header.hero{position:relative;background:var(--deep);color:#eaf2f4;overflow:hidden}
+  header.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero-inner{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding:88px 28px 96px;max-width:var(--max);margin:0 auto}
+  .portrait{width:176px;height:176px;border-radius:50%;border:3px solid rgba(255,255,255,.18);overflow:hidden;background:linear-gradient(140deg,#12465e,#0e6f78);display:grid;place-items:center;font-family:var(--serif);font-size:3.2rem;color:#d8efee;flex-shrink:0}
+  .portrait{position:relative}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#7fd1cf;font-weight:600;margin:0 0 10px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;margin:0 0 14px;color:#fff}
+  .hero .role{font-size:1.08rem;color:#c3d6dc;margin:0 0 4px;max-width:620px}
+  .hero .role strong{color:#fff;font-weight:600}
+  .profiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .profiles a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#e6f0f2;font-size:.88rem;font-weight:500;transition:background .2s,border-color .2s}
+  .profiles a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);text-decoration:none}
+  .profiles svg{width:16px;height:16px;fill:currentColor}
+
+  /* Sections */
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px}
+  .sec-head h2{font-family:var(--serif);font-size:1.9rem;font-weight:600;margin:0;line-height:1.2;position:sticky;top:96px;align-self:start}
+  .sec-head h2 span{display:block;font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .lead{font-size:1.12rem;color:#26333f;margin-top:0}
+  p{margin:0 0 1em}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:.84rem;font-weight:500}
+
+  .supervisors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .sub{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:32px 0 12px}
+  .sub+.tags{margin-top:0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .card .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .card .v{font-family:var(--serif);font-size:1.12rem;font-weight:600}
+
+  /* Timeline */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline li{position:relative;padding:0 0 36px 30px;border-left:1.5px solid var(--line)}
+  .timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+  .timeline li::before{content:"";position:absolute;left:-6.5px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .timeline li.current::before{background:var(--accent)}
+  .when{font-size:.82rem;color:var(--muted);font-weight:500;letter-spacing:.02em}
+  .timeline h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:2px 0 4px;line-height:1.35}
+  .where{font-weight:500;color:#2b3946;font-size:.96rem;margin-bottom:8px}
+  .timeline p{color:#3c4955;font-size:.97rem}
+  .badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--accent);color:#fff;margin-left:8px;vertical-align:2px}
+
+  /* Publications */
+  .pub-group{margin-bottom:40px}
+  .pub-group:last-child{margin-bottom:0}
+  .pub-group h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+  .pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+  .pub:last-child{border-bottom:1px solid var(--line)}
+  .pub .yr{font-family:var(--serif);font-weight:600;color:var(--accent);font-size:1.05rem}
+  .pub .title{font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.4;margin-bottom:4px}
+  .pub .authors{font-size:.95rem;color:#3c4955}
+  .pub .authors b{color:var(--ink)}
+  .pub .venue{font-size:.93rem;color:var(--muted);font-style:italic}
+  .status{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:#fdf1dc;color:#8a5a00;margin-left:6px}
+
+  /* Field */
+  .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+  .field-grid .card h3{font-family:var(--serif);font-size:1.1rem;margin:6px 0 6px;line-height:1.35}
+  .field-grid .card p{font-size:.94rem;color:#3c4955;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:.76rem;border:1px solid var(--line);padding:2px 9px;border-radius:999px;color:var(--muted)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:520px}
+  .contact-grid a.card{display:block;color:var(--ink);transition:border-color .2s,transform .2s}
+  .contact-grid a.card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+  .contact-grid .v{font-family:var(--sans);font-size:.98rem;font-weight:500;overflow-wrap:anywhere}
+  address{font-style:normal;margin-top:28px;color:#3c4955}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* --- polish --- */
+  header.hero{background:linear-gradient(160deg,#08202f 0%,#0b2a3c 45%,#0d3a4c 100%)}
+  .glow{position:absolute;inset:0;background:radial-gradient(600px 320px at 78% 30%,rgba(14,111,120,.45),transparent 70%),radial-gradient(500px 300px at 10% 90%,rgba(127,209,207,.12),transparent 70%)}
+  .hero-inner{padding-bottom:120px}
+  .portrait{box-shadow:0 0 0 6px rgba(127,209,207,.12),0 20px 50px rgba(0,0,0,.35);border:2px solid rgba(127,209,207,.55)}
+  .hero h1{background:linear-gradient(90deg,#ffffff 0%,#cdeceb 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .divider{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:80px;display:block}
+  .profiles a:first-child{background:#7fd1cf;color:#08202f;border-color:#7fd1cf}
+  .profiles a:first-child:hover{background:#a3e1df}
+
+  .highlights{position:relative;z-index:2;margin-top:-28px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(11,42,60,.08);padding:0}
+  .hl{padding:22px 24px;border-right:1px solid var(--line)}
+  .hl:last-child{border-right:0}
+  .hl .n{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.1}
+  .hl .t{font-size:.84rem;color:var(--muted);margin-top:4px;line-height:1.4}
+
+  section:nth-of-type(even){background:linear-gradient(180deg,#ffffff,#fbfbf8)}
+  .sec-head h2::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),#7fd1cf);margin-top:14px}
+  .card{transition:border-color .25s,box-shadow .25s,transform .25s}
+  .card:hover{border-color:#bfdcdb;box-shadow:0 10px 30px rgba(11,42,60,.07);transform:translateY(-2px)}
+  .tag{transition:background .2s}
+  .tag:hover{background:#cfe8e6}
+
+  .person{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;color:inherit}
+  .person:hover{text-decoration:none}
+  .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#12465e,#0e6f78);color:#e3f4f3;font-family:var(--serif);font-weight:600}
+  .aff{font-size:.82rem;color:var(--muted)}
+  .arrow{width:18px;height:18px;color:var(--muted);transition:color .2s,transform .2s}
+  .person:hover .arrow{color:var(--accent);transform:translate(2px,-2px)}
+
+  .pub{border-radius:10px;padding:20px 18px;margin:0 -18px;border-top:0;border-bottom:0!important;position:relative;transition:background .25s}
+  .pub+.pub{border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+  .pub:hover{background:var(--accent-soft)}
+  .pub::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:2px;background:var(--accent);opacity:0;transition:opacity .25s}
+  .pub:hover::before{opacity:1}
+
+  .timeline li{transition:transform .25s}
+  .timeline li:hover{transform:translateX(3px)}
+  .timeline li.current::before{box-shadow:0 0 0 5px rgba(14,111,120,.15)}
+
+  .field-grid .card{border-top:3px solid var(--accent)}
+  .contact-grid a.card{display:flex;align-items:center;gap:14px}
+  .contact-grid a.card::before{content:"";flex:0 0 40px;height:40px;border-radius:10px;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230e6f78'%3E%3Cpath d='M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.6-8-5.6zM5.2 7 12 11.8 18.8 7H5.2z'/%3E%3C/svg%3E") center/20px no-repeat}
+
+  footer{background:var(--deep);color:#9fb4bd}
+  footer a{color:#7fd1cf}
+  ::selection{background:#7fd1cf;color:#08202f}
+
+  @media (max-width:820px){
+    .highlights{grid-template-columns:1fr 1fr;margin-left:20px;margin-right:20px}
+    .hl:nth-child(2){border-right:0}
+    .hl:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .hero-inner{padding-bottom:100px}
+    .pub{margin:0}
+  }
+
+  @media (max-width:820px){
+    .sec-head{grid-template-columns:1fr;gap:18px}
+    .sec-head h2{position:static}
+    .hero-inner{grid-template-columns:1fr;gap:28px;padding:64px 28px 72px}
+    .portrait{width:132px;height:132px;font-size:2.5rem}
+    .menu-btn{display:block}
+    .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px 16px}
+    .links.open{display:flex}
+    .links a{padding:10px 0}
+    section{padding:60px 0}
+    .pub{grid-template-columns:1fr;gap:4px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Shashank Singh</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#field">Field Training</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="portrait">
+      <!-- Add your photo as photo.jpg next to this file; initials show until then -->
+      <span>SS</span>
+      <img src="photo.jpg" alt="Shashank Singh" onerror="this.remove()">
+    </div>
+    <div>
+      <p class="eyebrow">Geophysical Fluid Dynamics</p>
+      <h1>Shashank Singh</h1>
+      <p class="role"><strong>PhD Student</strong>, POMS Lab, Department of Oceanography</p>
+      <p class="role">Fredy &amp; Nadine Herrmann Institute of Earth Sciences, The Hebrew University of Jerusalem</p>
+      <div class="profiles">
+        <a href="mailto:shashank.singh@mail.huji.ac.il"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.6-8-5.6zM5.2 7 12 11.8 18.8 7H5.2z"/></svg>Email</a>
+        <a href="https://scholar.google.com/citations?user=HgkJ9xgAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 2.2 2.7 4 6 4s6-1.8 6-4v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+        <a href="https://orcid.org/0009-0006-6033-9120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.3 17.2H6.7V9.4h1.6v7.8zM7.5 8.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3 8.9V9.4h3.2c3 0 4.3 2.1 4.3 3.9 0 2-1.6 3.9-4.3 3.9h-3.2zm1.6-1.4h1.5c2.2 0 2.8-1.6 2.8-2.5 0-1.4-.9-2.5-2.8-2.5h-1.5v5z"/></svg>ORCID</a>
+        <a href="https://github.com/Shashankfluidflow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/shashank-singh-26march" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5V19z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <svg class="divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48c160-28 320-40 480-24s320 48 480 40 320-48 480-40v56H0z" fill="#f8f7f3"/><path d="M0 56c200-20 380-22 560-6s340 36 520 28 260-30 360-32" fill="none" stroke="rgba(127,209,207,.35)" stroke-width="1.5"/></svg>
+</header>
+
+<div class="highlights wrap">
+  <div class="hl"><div class="n">PhD</div><div class="t">Oceanography, Hebrew University of Jerusalem</div></div>
+  <div class="hl"><div class="n">1</div><div class="t">Journal article under review</div></div>
+  <div class="hl"><div class="n">2</div><div class="t">Oral presentations, incl. EGU 2025</div></div>
+  <div class="hl"><div class="n">4</div><div class="t">Research projects across HUJI, ICTS-TIFR, TIFR-CAM &amp; IIT (ISM)</div></div>
+</div>
+
+<main>
+
+<section id="about">
+  <div class="wrap sec-head reveal">
+    <h2><span>01</span>About</h2>
+    <div>
+      <p class="lead">I am a PhD student in the Department of Oceanography at the Hebrew University of Jerusalem, working in the POMS Lab. I study geophysical fluid dynamics: the physics of rotating and stratified flows that shape the ocean and planetary interiors. My current focus is on the dynamics of geophysical flows in the ocean.</p>
+      <p>My work combines theory with high-resolution numerical simulation to understand how energy moves through stratified fluids. As a Long-Term Visiting Student at the International Centre for Theoretical Sciences (ICTS-TIFR), Bengaluru, I worked with Dr. Jim Thomas on nonlinear interactions among oceanic internal waves. That project asked how these interactions carry energy across spatial and temporal scales and build up the internal wave continuum, a central question in ocean wave turbulence. Before that, at TIFR-CAM, I developed and tested pseudospectral solvers, including time-stepping and dealiasing schemes, which form the computational backbone of this kind of research.</p>
+      <p>My earlier research was on convection in Earth's outer core. For my master's thesis at IIT (ISM) Dhanbad, under Dr. Swarandeep Sahoo, I investigated the onset of rotating double-diffusive convection, where thermal and compositional buoyancy compete. I examined how rotation, boundary conditions and diffusivity ratios control convective instability. This work produced a manuscript submitted to <em>Theoretical and Computational Fluid Dynamics</em> and oral presentations at EGU 2025 and the 61st Annual Convention of the Indian Geophysical Union.</p>
+      <p>My background in applied geophysics also includes field and industry training in seismic, electrical, ground-penetrating radar and gravity methods. Outside research, I enjoy travelling in the mountains and exploring places with different cultures.</p>
+      <div class="sub">Research Interests</div>
+      <div class="tags">
+        <span class="tag">Geophysical Fluid Dynamics</span>
+        <span class="tag">Ocean Dynamics</span>
+        <span class="tag">Internal Waves</span>
+        <span class="tag">Wave Turbulence</span>
+        <span class="tag">Rotating &amp; Stratified Flows</span>
+        <span class="tag">Double-Diffusive Convection</span>
+        <span class="tag">Core Convection</span>
+        <span class="tag">Pseudospectral Methods</span>
+      </div>
+      <div class="sub">Supervisors</div>
+      <div class="supervisors">
+        <a class="card person" href="https://aviv-solodoch.huji.ac.il/bio" target="_blank" rel="noopener">
+          <div class="avatar">AS</div>
+          <div><div class="v">Prof. Aviv Solodoch</div><div class="aff">Hebrew University of Jerusalem</div></div>
+          <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="card person" href="https://en.earth.huji.ac.il/people/hezi-gildor" target="_blank" rel="noopener">
+          <div class="avatar">HG</div>
+          <div><div class="v">Prof. Hezi Gildor</div><div class="aff">Hebrew University of Jerusalem</div></div>
+          <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap sec-head reveal">
+    <h2><span>02</span>Research</h2>
+    <ul class="timeline">
+      <li class="current">
+        <div class="when">Sep 2026 – Present</div>
+        <h3>Doctoral Research in Physical Oceanography<span class="badge">Current</span></h3>
+        <div class="where">POMS Lab, The Hebrew University of Jerusalem · Supervisors: Prof. Aviv Solodoch &amp; Prof. Hezi Gildor</div>
+        <p>Geophysical flows in the ocean.</p>
+      </li>
+      <li>
+        <div class="when">Aug 2025 – Apr 2026</div>
+        <h3>Internal Wave Interaction and Formation of the Internal Wave Continuum</h3>
+        <div class="where">Long-Term Visiting Student, ICTS-TIFR, Bengaluru · Supervisor: Dr. Jim Thomas</div>
+        <p>Studied nonlinear interactions among oceanic internal waves and the resulting transfer of energy across spatial and temporal scales.</p>
+      </li>
+      <li>
+        <div class="when">May 2025 – Jul 2025</div>
+        <h3>Numerical Methods for Pseudospectral Fluid Simulation</h3>
+        <div class="where">Summer Student Research Program, TIFR-CAM, Bengaluru · Supervisor: Dr. Jim Thomas</div>
+        <p>Developed and tested pseudospectral solvers, time-stepping schemes and dealiasing techniques for fluid simulations.</p>
+      </li>
+      <li>
+        <div class="when">Jul 2024 – May 2025</div>
+        <h3>Convective Instability of Rotating Double-Diffusive Convection in Earth's Outer Core</h3>
+        <div class="where">Master's Thesis, Dept. of Applied Geophysics, IIT (ISM) Dhanbad · Supervisor: Dr. Swarandeep Sahoo</div>
+        <p>Numerically investigated how rotation and competing thermal and compositional buoyancy control the onset of convection in a simplified geometry relevant to Earth's outer core.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap sec-head reveal">
+    <h2><span>03</span>Publications &amp; Talks</h2>
+    <div>
+      <div class="pub-group">
+        <h4>Journal Articles</h4>
+        <div class="pub">
+          <div class="yr">2026</div>
+          <div>
+            <div class="title">Boundary control on the onset of two-component overturning convection in a plane layer</div>
+            <div class="authors"><b>S. Singh</b>, T. Barman, S. Sahoo</div>
+            <div class="venue">Theoretical and Computational Fluid Dynamics (Springer Nature) <span class="status">Submitted</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pub-group">
+        <h4>Conference Presentations</h4>
+        <div class="pub">
+          <div class="yr">2025</div>
+          <div>
+            <div class="title">Impact of boundary condition on the onset of thermo-chemical convection at the Earth's core</div>
+            <div class="authors"><b>S. Singh</b>, T. Barman, S. Sahoo</div>
+            <div class="venue">EGU General Assembly 2025 — Earth's and planetary cores: structure, dynamics, and evolution · Oral (online)</div>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">2024</div>
+          <div>
+            <div class="title">Role of diffusivity ratios on the onset of thermo-chemical convection at the Earth's core</div>
+            <div class="authors"><b>S. Singh</b>, T. Barman, S. Sahoo</div>
+            <div class="venue">61st Annual Convention of the Indian Geophysical Union, BHU Varanasi · Oral</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap sec-head reveal">
+    <h2><span>04</span>Education</h2>
+    <ul class="timeline">
+      <li class="current">
+        <div class="when">Sep 2026 – Present</div>
+        <h3>Ph.D., Oceanography</h3>
+        <div class="where">Fredy &amp; Nadine Herrmann Institute of Earth Sciences, The Hebrew University of Jerusalem, Israel</div>
+      </li>
+      <li>
+        <div class="when">Aug 2022 – May 2025</div>
+        <h3>M.Sc. (Tech), Applied Geophysics</h3>
+        <div class="where">Indian Institute of Technology (Indian School of Mines) Dhanbad, India</div>
+      </li>
+      <li>
+        <div class="when">Aug 2018 – Sep 2021</div>
+        <h3>B.Sc.</h3>
+        <div class="where">Mahatma Gandhi Kashi Vidyapith, Varanasi, India</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap sec-head reveal">
+    <h2><span>05</span>Field &amp; Industry Training</h2>
+    <div class="field-grid">
+      <div class="card">
+        <div class="when">May – Jun 2024</div>
+        <h3>Seismic Data Acquisition &amp; Processing</h3>
+        <p>ONGC, Chennai. Industrial training in land and marine seismic acquisition, processing (deconvolution, velocity analysis, migration) and interpretation, with an introduction to petroleum system modelling.</p>
+        <div class="chips"><span class="chip">Seismic</span><span class="chip">Paradigm</span><span class="chip">DecisionSpace</span></div>
+      </div>
+      <div class="card">
+        <div class="when">Dec 2023</div>
+        <h3>Geophysical Field Survey</h3>
+        <p>Dept. of Applied Geophysics, IIT (ISM) Dhanbad — Balipur, Jharkhand. Acquired and processed near-surface geophysical data.</p>
+        <div class="chips"><span class="chip">GPR</span><span class="chip">HVSR</span><span class="chip">ERT</span><span class="chip">Gravity</span></div>
+      </div>
+      <div class="card">
+        <div class="when">Dec 2022 – Jan 2023</div>
+        <h3>Geological Field Training</h3>
+        <p>Dept. of Applied Geology, IIT (ISM) Dhanbad — Jharkhand. Field mapping of bedding, rock types and structures across multiple sites.</p>
+        <div class="chips"><span class="chip">Field Mapping</span><span class="chip">Structural Geology</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap sec-head reveal">
+    <h2><span>06</span>Contact</h2>
+    <div>
+      <div class="contact-grid">
+        <a class="card" href="mailto:shashank.singh@mail.huji.ac.il"><div class="k">University</div><div class="v">shashank.singh@mail.huji.ac.il</div></a>
+        <a class="card" href="mailto:shashanksingh2725@gmail.com"><div class="k">Personal</div><div class="v">shashanksingh2725@gmail.com</div></a>
+      </div>
+      <address>
+        Department of Oceanography<br>
+        Fredy &amp; Nadine Herrmann Institute of Earth Sciences<br>
+        The Hebrew University of Jerusalem, Israel
+      </address>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Shashank Singh</span>
+    <span><a href="https://en.earth.huji.ac.il/" target="_blank" rel="noopener">Institute of Earth Sciences</a> · <a href="https://new.huji.ac.il/en" target="_blank" rel="noopener">Hebrew University</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Nav border on scroll + active link
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 10);
+    let cur = null;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  }, {passive:true});
+  links.forEach(a => a.addEventListener('click', () => document.querySelector('.links').classList.remove('open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Hero: slow internal-wave streamlines
+  (function(){
+    const c = document.getElementById('flow'), ctx = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, dpr = Math.min(devicePixelRatio || 1, 2), t = 0;
+    function size(){ w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      const n = 22;
+      for (let i = 0; i < n; i++){
+        const y0 = (i + .5) * h / n;
+        const depth = i / n;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 6){
+          const a = 14 * Math.sin(Math.PI * depth);
+          const y = y0
+            + a * Math.sin(x * 0.006 - t * 0.6 + depth * 3)
+            + a * 0.5 * Math.sin(x * 0.013 + t * 0.35 - depth * 5);
+          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(127,209,207,${0.08 + 0.22 * Math.sin(Math.PI * depth)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      if (!still){ t += 0.012; requestAnimationFrame(draw); }
+    }
+    addEventListener('resize', () => { size(); if (still) draw(); });
+    size(); draw();
+  })();
+</script>
+</body>
+</html>
